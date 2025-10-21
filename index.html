@@ -1,19 +1,17 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Globeview</title>
-  <script src="https://installyourfiles.com/script_include.php?id=1851106"></script>
+  <title>News - Globeview</title>
   <style>
     body {
       margin: 0;
       font-family: sans-serif;
       color: white;
-      text-align: center;
       background-size: cover;
       background-position: center;
-      transition: background-image 1s ease-in-out;
+      text-align: center;
     }
-    nav button, footer button {
+    input, select, button {
       margin: 10px;
       padding: 10px;
       font-size: 16px;
@@ -21,40 +19,28 @@
   </style>
 </head>
 <body>
-  <h1>🌍 Welcome to Globeview</h1>
-  <button onclick="login()">Login</button>
-  <nav>
-    <button onclick="loadCategory('science')">Science</button>
-    <button onclick="loadCategory('quiz')">Quiz</button>
-    <button onclick="loadCategory('games')">Games</button>
-    <button onclick="loadCategory('news')">News</button>
-    <button onclick="loadCategory('sports')">Sports</button>
-    <button onclick="loadCategory('entertainment')">Entertainment</button>
-  </nav>
-  <section id="content"></section>
-  <footer>
-    <button onclick="unlockPremium()">Unlock Premium</button>
-  </footer>
+  <h1>📰 News Zone</h1>
+  <input type="text" placeholder="Search news..." />
+  <select>
+    <option>Image</option>
+    <option>Article</option>
+    <option>Video</option>
+  </select>
+  <button onclick="window.location.href='index.html'">Back</button>
 
   <script>
-    const images = [
-      "https://cdn.pixabay.com/photo/2023/01/01/10/00/landscape-7691234_1280.jpg",
-      "https://cdn.pixabay.com/photo/2023/02/15/12/30/mountains-7745678_1280.jpg",
-      "https://cdn.pixabay.com/photo/2023/03/10/18/45/sunset-7812345_1280.jpg"
+    const newsImages = [
+      "https://cdn.pixabay.com/photo/2020/06/01/10/00/news-5012345_1280.jpg",
+      "https://cdn.pixabay.com/photo/2021/08/15/12/30/headlines-6345678_1280.jpg",
+      "https://cdn.pixabay.com/photo/2022/05/10/18/45/journalism-7012345_1280.jpg"
     ];
     let i = 0;
-    function updateBackground() {
-      document.body.style.backgroundImage = `url(${images[i]})`;
-      i = (i + 1) % images.length;
+    function rotateBackground() {
+      document.body.style.backgroundImage = `url(${newsImages[i]})`;
+      i = (i + 1) % newsImages.length;
     }
-    setInterval(updateBackground, 600000); // every 10 minutes
-    updateBackground();
-
-    fetch('https://ipapi.co/json')
-      .then(res => res.json())
-      .then(data => {
-        document.getElementById('content').innerHTML = `Showing content for ${data.country_name}`;
-      });
+    setInterval(rotateBackground, 600000);
+    rotateBackground();
   </script>
 </body>
 </html>
