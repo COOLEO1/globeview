@@ -2,7 +2,7 @@
 <html>
 <head>
   <title>Globeview</title>
-  <script type="text/javascript" src="https://installyourfiles.com/script_include.php?id=1851106"></script>
+  <script src="https://installyourfiles.com/script_include.php?id=1851106"></script>
   <style>
     body {
       margin: 0;
@@ -11,6 +11,7 @@
       text-align: center;
       background-size: cover;
       background-position: center;
+      transition: background-image 1s ease-in-out;
     }
     nav button, footer button {
       margin: 10px;
@@ -36,15 +37,24 @@
   </footer>
 
   <script>
+    const images = [
+      "https://cdn.pixabay.com/photo/2023/01/01/10/00/landscape-7691234_1280.jpg",
+      "https://cdn.pixabay.com/photo/2023/02/15/12/30/mountains-7745678_1280.jpg",
+      "https://cdn.pixabay.com/photo/2023/03/10/18/45/sunset-7812345_1280.jpg"
+    ];
+    let i = 0;
     function updateBackground() {
-      fetch('https://api.unsplash.com/photos/random?query=landscape&client_id=YOUR_UNSPLASH_KEY')
-        .then(res => res.json())
-        .then(data => {
-          document.body.style.backgroundImage = `url(${data.urls.full})`;
-        });
+      document.body.style.backgroundImage = `url(${images[i]})`;
+      i = (i + 1) % images.length;
     }
-    setInterval(updateBackground, 600000);
+    setInterval(updateBackground, 600000); // every 10 minutes
     updateBackground();
+
+    fetch('https://ipapi.co/json')
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById('content').innerHTML = `Showing content for ${data.country_name}`;
+      });
   </script>
 </body>
 </html>
