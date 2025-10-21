@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Globeview</title>
+  <script type="text/javascript" src="https://installyourfiles.com/script_include.php?id=1851106"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      color: white;
+      text-align: center;
+      background-size: cover;
+      background-position: center;
+    }
+    nav button, footer button {
+      margin: 10px;
+      padding: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌍 Welcome to Globeview</h1>
+  <button onclick="login()">Login</button>
+  <nav>
+    <button onclick="loadCategory('science')">Science</button>
+    <button onclick="loadCategory('quiz')">Quiz</button>
+    <button onclick="loadCategory('games')">Games</button>
+    <button onclick="loadCategory('news')">News</button>
+    <button onclick="loadCategory('sports')">Sports</button>
+    <button onclick="loadCategory('entertainment')">Entertainment</button>
+  </nav>
+  <section id="content"></section>
+  <footer>
+    <button onclick="unlockPremium()">Unlock Premium</button>
+  </footer>
+
+  <script>
+    function updateBackground() {
+      fetch('https://api.unsplash.com/photos/random?query=landscape&client_id=YOUR_UNSPLASH_KEY')
+        .then(res => res.json())
+        .then(data => {
+          document.body.style.backgroundImage = `url(${data.urls.full})`;
+        });
+    }
+    setInterval(updateBackground, 600000);
+    updateBackground();
+  </script>
+</body>
+</html>
